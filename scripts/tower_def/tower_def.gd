@@ -104,7 +104,7 @@ func _ready() -> void:
 		else:
 			Enums.load_grid_damage_type(config, true)
 	
-	navigation_region_3d.add_child(polyrinthe)
+	# A2:
 	
 	_init_tower_holo_mat()
 	
@@ -179,7 +179,7 @@ func _initialise_world() -> void:
 	
 	_apply_maze_modifications(polyrinthe)
 	
-	navigation_region_3d.bake_navigation_mesh()
+	# A2:
 
 func _generate_maze() -> void:
 	polyrinthe.clean()

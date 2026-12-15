@@ -1,0 +1,114 @@
+[gd_scene format=3 uid="uid://cuiwpglo4xke"]
+
+[ext_resource type="Texture2D" uid="uid://q40g3qepr3h6" path="res://images/tower_def/commandes_quest_v2.png" id="1_pr0ks"]
+[ext_resource type="Script" uid="uid://bfg6xj5odi17c" path="res://scripts/tower_def/controls.gd" id="1_ujvam"]
+[ext_resource type="Texture2D" uid="uid://gb65uho5hxlf" path="res://images/tower_def/commandes_clavier_souris_v2.png" id="3_hgfb3"]
+[ext_resource type="Texture2D" uid="uid://cpx47bsjrilr" path="res://images/tower_def/commandes_manette.svg" id="3_ujvam"]
+
+[node name="Controls" type="Control" unique_id=1341614807]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_ujvam")
+
+[node name="MetaQuest" type="VBoxContainer" parent="." unique_id=944693926]
+visible = false
+layout_mode = 0
+offset_right = 1149.0
+offset_bottom = 648.0
+size_flags_horizontal = 3
+
+[node name="MetaQuest" type="TextureRect" parent="MetaQuest" unique_id=303973967]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+texture = ExtResource("1_pr0ks")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="HBoxContainer" type="HBoxContainer" parent="MetaQuest" unique_id=1798764571]
+custom_minimum_size = Vector2(0, 50)
+layout_mode = 2
+
+[node name="ButtonToController" type="Button" parent="MetaQuest/HBoxContainer" unique_id=2037633364]
+layout_mode = 2
+size_flags_horizontal = 3
+text = "manette"
+
+[node name="ButtonToKeyBoard" type="Button" parent="MetaQuest/HBoxContainer" unique_id=1125269527]
+layout_mode = 2
+size_flags_horizontal = 3
+text = "Clavier / Souris"
+
+[node name="MouseKeyBoard" type="VBoxContainer" parent="." unique_id=1781166942]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+size_flags_horizontal = 3
+
+[node name="MouseKeyBoard" type="TextureRect" parent="MouseKeyBoard" unique_id=25013341]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+texture = ExtResource("3_hgfb3")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="HBoxContainer2" type="HBoxContainer" parent="MouseKeyBoard" unique_id=1006587216]
+custom_minimum_size = Vector2(0, 50)
+layout_mode = 2
+
+[node name="ButtonToMetaQuest" type="Button" parent="MouseKeyBoard/HBoxContainer2" unique_id=2112171793]
+layout_mode = 2
+size_flags_horizontal = 3
+text = "Meta Quest"
+
+[node name="ButtonToController" type="Button" parent="MouseKeyBoard/HBoxContainer2" unique_id=1554661068]
+layout_mode = 2
+size_flags_horizontal = 3
+text = "Manette"
+
+[node name="Controllers" type="VBoxContainer" parent="." unique_id=1379723614]
+visible = false
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+size_flags_horizontal = 3
+
+[node name="Controllers" type="TextureRect" parent="Controllers" unique_id=878662706]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+texture = ExtResource("3_ujvam")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="HBoxContainer3" type="HBoxContainer" parent="Controllers" unique_id=1077917952]
+custom_minimum_size = Vector2(0, 50)
+layout_mode = 2
+
+[node name="ButtonToKeyBoard" type="Button" parent="Controllers/HBoxContainer3" unique_id=16045092]
+layout_mode = 2
+size_flags_horizontal = 3
+text = "Clavier / Souris"
+
+[node name="ButtonToMetaQuest" type="Button" parent="Controllers/HBoxContainer3" unique_id=192573521]
+layout_mode = 2
+size_flags_horizontal = 3
+text = "Meta Quest"
+
+[connection signal="pressed" from="MetaQuest/HBoxContainer/ButtonToController" to="." method="_on_button_to_controller_pressed"]
+[connection signal="pressed" from="MetaQuest/HBoxContainer/ButtonToKeyBoard" to="." method="_on_button_to_key_board_pressed"]
+[connection signal="pressed" from="MouseKeyBoard/HBoxContainer2/ButtonToMetaQuest" to="." method="_on_button_to_meta_quest_pressed"]
+[connection signal="pressed" from="MouseKeyBoard/HBoxContainer2/ButtonToController" to="." method="_on_button_to_controller_pressed"]
+[connection signal="pressed" from="Controllers/HBoxContainer3/ButtonToKeyBoard" to="." method="_on_button_to_key_board_pressed"]
+[connection signal="pressed" from="Controllers/HBoxContainer3/ButtonToMetaQuest" to="." method="_on_button_to_meta_quest_pressed"]

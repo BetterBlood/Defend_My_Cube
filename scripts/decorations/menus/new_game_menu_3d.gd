@@ -5,6 +5,7 @@ signal new_game(player_name: String)
 signal return_to_main_menu()
 
 #@onready var player_name: LineEdit = $MainPanel/VBoxContainer/HBoxContainer/PlayerName
+@onready var keyboard: Node3D = $"../VirtualKeyboard"
 
 func _ready() -> void:
 	super._ready() 
@@ -13,20 +14,26 @@ func _ready() -> void:
 	if menu_instance:
 		menu_instance.new_game.connect(_on_new_game_pressed)
 		menu_instance.return_to_main_menu.connect(_on_return_pressed)
-		
+		menu_instance.name_focus_entered.connect(_on_focus_entered)
+		menu_instance.name_focus_exited.connect(_on_focus_exited)
 		if DisplayServer.has_feature(DisplayServer.FEATURE_VIRTUAL_KEYBOARD):
-			# TODO:check that child one is new label name !
-			menu_instance.get_child(1).focus_entered.connect(_on_focus_entered)
-			menu_instance.get_child(1).focus_exited.connect(_on_focus_exited)
+			#menu_instance.get_child(1).focus_entered.connect(_on_focus_entered)
+			#menu_instance.get_child(1).focus_exited.connect(_on_focus_exited)
+			pass
+		keyboard.visible = false
 
 func _init_focus() -> void:
 	pass
 
 func _on_focus_entered():
-	DisplayServer.virtual_keyboard_show(self.text)
+	#if DisplayServer.has_feature(DisplayServer.FEATURE_VIRTUAL_KEYBOARD):
+		#DisplayServer.virtual_keyboard_show(self.text)
+	keyboard.visible = true
 
 func _on_focus_exited():
-	DisplayServer.virtual_keyboard_hide()
+	#if DisplayServer.has_feature(DisplayServer.FEATURE_VIRTUAL_KEYBOARD):
+		#DisplayServer.virtual_keyboard_hide()
+	keyboard.visible = false
 
 func _process(_delta: float) -> void:
 	if InputMap.has_action("return") and Input.is_action_just_pressed("return"):

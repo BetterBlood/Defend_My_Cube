@@ -3,12 +3,17 @@ extends CanvasLayer
 signal new_game(player_name: String)
 signal return_to_main_menu()
 
+signal name_focus_entered
+signal name_focus_exited
+
 @onready var player_name: LineEdit = $MainPanel/VBoxContainer/HBoxContainer/PlayerName
 @onready var new_game_button: Button = $MainPanel/VBoxContainer/NewGame
 
 func _ready() -> void:
 	_init_focus()
-
+	
+	player_name.focus_entered.connect(name_focus_entered.emit)
+	player_name.focus_exited.connect(name_focus_exited.emit)
 
 func _init_focus() -> void:
 	new_game_button.grab_focus()
